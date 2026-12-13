@@ -22,6 +22,9 @@ body { margin: 0; min-width: 320px; }
 .cover-title { margin: 0; font-weight: 400; line-height: 1; }
 .cover-title .office-signature { display: block; }
 .cover-line { max-width: 30rem; text-wrap: balance; margin-top: clamp(2rem, 5vh, 3.5rem); font-size: var(--office-text-lead); line-height: 1.4; }
+/* Under the phrase, what the Oficina does and the two ways to get a cuento, in body size: the links go to the two blocks below. */
+.cover-about { max-width: 34rem; margin-top: var(--office-space-6); line-height: 1.5; }
+.cover-about a { text-decoration: underline; }
 .page { display: grid; gap: var(--office-space-6); max-width: var(--office-width-reading); padding-block: clamp(3rem, 7vw, 5.5rem); }
 .manifiesto { font-size: var(--office-text-lead); line-height: 1.45; max-width: 34ch; }
 /* Paper blocks after the manifiesto: label on the left (11rem), body on the right, a rule on top. One column in mobile. */

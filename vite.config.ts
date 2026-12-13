@@ -6,8 +6,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
   const siteUrl = new URL(env.VITE_PUBLIC_SITE_URL || "https://laoficinaexiste.com");
   if (siteUrl.protocol !== "https:" || siteUrl.username || siteUrl.password || siteUrl.pathname !== "/" || siteUrl.search || siteUrl.hash) throw new Error("VITE_PUBLIC_SITE_URL debe ser el dominio público HTTPS, sin rutas ni parámetros.");
-  /** Public pages: the home page and the agenda (30-oct-2026). Each one is an HTML entry pre-rendered by scripts/prerender.mjs. */
-  const pages = ["/", "/agenda/"];
+  /** Public pages, as the sitemap lists them. The agenda (30-oct-2026) is paused since 13-dic-2026: it still builds, but vercel.json sends /agenda/ to the home page and the menu does not link it. To bring it back: add "/agenda/" here, take the two redirects out of vercel.json and put the link back in the cover's menu. */
+  const pages = ["/"];
   return {
     build: { rollupOptions: { input: { main: resolve("index.html"), agenda: resolve("agenda/index.html") } } },
     plugins: [react(), {

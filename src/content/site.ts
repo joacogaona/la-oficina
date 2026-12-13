@@ -1,4 +1,4 @@
-/** Only public, verified information belongs here. Never add reader data, author names, prices or dates. */
+/** Only public, verified information belongs here. Never add reader data, author names or dates. Prices: only the two Joaquín decided to show (decisiones, filas Canales y Suscripción). */
 export type Local = {
   /** Public name of the café or shop. */
   nombre: string;
@@ -28,7 +28,10 @@ export const site = {
     { nombre: "Towandas Café", barrio: "Villa Urquiza", ciudad: "Buenos Aires", direccion: "Quesada 4982", lat: -34.5675666, lon: -58.4883118, mapa: "https://maps.google.com/?cid=9051435198881607600" },
     { nombre: "Cero Café de Origen", barrio: "Villa Urquiza", ciudad: "Buenos Aires", direccion: "Av. Congreso 5080", lat: -34.5697631, lon: -58.4899585, mapa: "https://maps.google.com/?cid=7839819865668560653" },
     { nombre: "Terracota", barrio: "Villa Urquiza", ciudad: "Buenos Aires", direccion: "Pacheco 3176", lat: -34.5667354, lon: -58.4893912, mapa: "https://maps.google.com/?cid=15691269739881840877" },
+    { nombre: "Britos Café Especial", barrio: "Villa Urquiza", ciudad: "Buenos Aires", direccion: "Av. Triunvirato 5801", lat: -34.564688, lon: -58.495681, mapa: "https://maps.google.com/?q=Britos+Caf%C3%A9+Especial%2C+Av.+Triunvirato+5801%2C+Buenos+Aires" },
   ] as Local[],
+  /** What a sealed envelope costs in the shops, the same in all of them (decisiones, fila Canales). Empty hides the line. */
+  precioEnCafes: "$10.000",
   /** The monthly subscription: price as shown (decisiones, fila Suscripción) and the Mercado Pago subscription link Joaquín generates; empty link: the page says payment is arranged by mail. */
   suscripcion: {
     precioMensual: "$15.000",

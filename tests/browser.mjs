@@ -27,19 +27,26 @@ try {
   else await page.locator('.postal-pending', { hasText: 'Todavía no tenemos casilla de correo' }).waitFor();
   assert.equal(await page.locator('a[href^="mailto:"]').count(), 0);
   assert.equal(await page.getByText(/Cuento Nº|Archivo/).count(), 0); await page.getByText('$15.000 por mes, envío incluido.').waitFor();
-  // The shops that sell the cuentos, as listed in site.locales; a name and a neighbourhood each, no prices.
+  // The cover says what the Oficina does and links the two ways to get a cuento: the shops and the monthly subscription.
+  const about = page.locator('.cover .cover-about'); await about.getByText('un sobre cerrado con un cuento y un objeto adentro').waitFor();
+  assert.deepEqual(await about.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['#cafes', '#suscripcion']);
+  // The shops that sell the cuentos, as listed in site.locales: a name, an address and a neighbourhood each, and one line with the price of an envelope, the same in all of them.
+  await page.locator('#cafes .block-lead', { hasText: 'Buscá los sobres en estos cafés: $10.000 cada uno.' }).waitFor();
   await page.locator('.local', { hasText: 'Towandas Café' }).waitFor(); await page.locator('.local', { hasText: 'Quesada 4982' }).waitFor();
   await page.locator('.local', { hasText: 'Cero Café de Origen' }).waitFor(); await page.locator('.local', { hasText: 'Av. Congreso 5080' }).waitFor();
   await page.locator('.local', { hasText: 'Terracota' }).waitFor(); await page.locator('.local', { hasText: 'Pacheco 3176' }).waitFor();
+  await page.locator('.local', { hasText: 'Britos Café Especial' }).waitFor(); await page.locator('.local', { hasText: 'Av. Triunvirato 5801' }).waitFor();
   // The map is drawn from the city's own data: one shaded barrio and one owl per local, the directions link opens Google Maps only on request.
   const map = page.locator('svg.mapa'); await map.waitFor();
-  // A dot per local; the three locals are a few blocks apart in the same barrio, so they share one owl and one shaded barrio.
+  // A dot per local; the locals are a few blocks apart in the same barrio, so they share one owl and one shaded barrio.
   assert.equal(await map.locator('.mapa-punto').count(), await page.locator('.local').count()); assert.equal(await map.locator('image').count(), 1); assert.equal(await map.locator('.mapa-barrio--local').count(), 1);
   assert.ok(await page.locator('img.local-lechuza').first().evaluate(img => img.complete && img.naturalWidth > 0));
   const directions = page.locator('a.local-link').first(); assert.equal(await directions.getAttribute('target'), '_blank'); assert.ok((await directions.getAttribute('href')).startsWith('https://maps.google.com/'));
-  // The menu: four words in the cover, three anchors to sections that exist and the agenda's own page.
-  for (const link of await page.locator('nav.cover-nav a').all()) { const href = await link.getAttribute('href'); if (href === '/agenda/') continue; assert.ok(href.startsWith('#')); assert.equal(await page.locator(href).count(), 1); }
-  assert.deepEqual(await page.locator('nav.cover-nav a').allTextContents(), ['Cafés', 'Suscripción', 'Cartas', 'Agenda']);
+  // The menu: three words in the cover, anchors to sections that exist. The agenda is paused (13-dic-2026): no link to it anywhere in the home page.
+  for (const link of await page.locator('nav.cover-nav a').all()) { const href = await link.getAttribute('href'); assert.ok(href.startsWith('#')); assert.equal(await page.locator(href).count(), 1); }
+  assert.deepEqual(await page.locator('nav.cover-nav a').allTextContents(), ['Cafés', 'Suscripción', 'Cartas']); assert.equal(await page.locator('a[href^="/agenda"]').count(), 0);
+  // The order of the page: where to find them, the subscription, then the Oficina's own words and the letters.
+  assert.deepEqual(await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id)), ['cafes', 'suscripcion', 'oficina', 'cartas']);
   // The subscription form unfolds under its button; client validation keeps values and focuses the first missing field; the endpoint's errors are shown, never a fake success.
   const details = page.locator('details.subscription'); await details.waitFor(); assert.equal(await details.getAttribute('open'), null);
   await details.locator('> summary', { hasText: 'Suscribirme' }).click(); await page.locator('details.subscription[open]').waitFor();
@@ -131,6 +138,6 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 }); await page.addStyleTag({ content: 'html {font-size:200% !important}' });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
-  const report = { layouts, runtimeErrors: errors, unexpectedRequests: unexpected, checks: ['postal address or explicit pending state', 'shops listed without prices', 'map from city data with the owl on each shop and a directions link', 'menu anchors to existing sections and the agenda link', 'agenda: map links to barrio groups, no owls, keyboard, dates from today, no amounts, public links in a new tab, canonical and Events, without JavaScript, no overflow, 200% reflow', 'subscription form folded under its button: validation, city-only postal code, endpoint error kept, success with the Mercado Pago link, plain POST without JavaScript', 'no mail link or products', 'canonical and share card metadata', 'Organization JSON-LD', 'pre-rendered page without JavaScript', 'no console errors (hydration)', 'no horizontal overflow at 320 to 1440', 'reduced motion', '200% text reflow'] };
+  const report = { layouts, runtimeErrors: errors, unexpectedRequests: unexpected, checks: ['postal address or explicit pending state', 'cover says what it is and links the two ways', 'shops listed with the price of an envelope', 'map from city data with the owl on each shop and a directions link', 'menu anchors to existing sections, no link to the paused agenda', 'agenda: map links to barrio groups, no owls, keyboard, dates from today, no amounts, public links in a new tab, canonical and Events, without JavaScript, no overflow, 200% reflow', 'subscription form folded under its button: validation, city-only postal code, endpoint error kept, success with the Mercado Pago link, plain POST without JavaScript', 'no mail link or products', 'canonical and share card metadata', 'Organization JSON-LD', 'pre-rendered page without JavaScript', 'no console errors (hydration)', 'no horizontal overflow at 320 to 1440', 'reduced motion', '200% text reflow'] };
   await writeFile('validation/report.json', JSON.stringify(report, null, 2)); console.log(JSON.stringify(report, null, 2));
 } finally { await browser.close(); }

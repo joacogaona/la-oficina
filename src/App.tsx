@@ -12,11 +12,12 @@ function Cover() {
         {site.locales.length > 0 && <a href="#cafes">Cafés</a>}
         <a href="#suscripcion">Suscripción</a>
         <a href="#cartas">Cartas</a>
-        <a href="/agenda/">Agenda</a>
       </nav>
     </div>
     <h1 className="cover-title"><BrandSignature className="office-signature--display" /></h1>
     <p className="cover-line">Cuentos por carta.</p>
+    {/* What it is and the two ways to get one, before anything else: whoever arrives without an envelope in hand reads it on the first screen. */}
+    <p className="cover-about">Escribimos cuentos y los hacemos llegar en papel: un sobre cerrado con un cuento y un objeto adentro. {site.locales.length > 0 ? <>Los encontrás <a href="#cafes">en cafés de Buenos Aires</a> o te llegan <a href="#suscripcion">a tu casa, uno por mes</a>.</> : <>Te llegan <a href="#suscripcion">a tu casa, uno por mes</a>.</>}</p>
   </div></header>;
 }
 
@@ -26,6 +27,7 @@ function Locales() {
   return <section id="cafes" className="block office-container" aria-labelledby="locales-title">
     <h2 id="locales-title" className="site-label block-label">Dónde encontrarlos</h2>
     <div className="block-body block-body--wide">
+      <p className="block-lead">Buscá los sobres en estos cafés{site.precioEnCafes && <>: {site.precioEnCafes} cada uno</>}.</p>
       <div className="locales-layout">
         <Mapa locales={site.locales} />
         <ul className="locales">
@@ -61,6 +63,16 @@ function Subscription() {
   </section>;
 }
 
+/** The Oficina's own words, after the two ways to get a cuento and before the letters: the page first says where, then why. */
+function Manifiesto() {
+  return <section id="oficina" className="block office-container" aria-labelledby="oficina-title">
+    <h2 id="oficina-title" className="site-label block-label">La Oficina</h2>
+    <div className="block-body">
+      {site.manifiesto.map(paragraph => <p key={paragraph} className="manifiesto">{paragraph}</p>)}
+    </div>
+  </section>;
+}
+
 function PostalAddress() {
   if (site.postal.length === 0) return <p className="postal-pending"><span className="site-label">Dirección pendiente</span>Todavía no tenemos casilla de correo. La dirección se publica acá cuando esté confirmada.</p>;
   return <address className="postal">{[site.name, ...site.postal].map(line => <span key={line}>{line}</span>)}</address>;
@@ -71,11 +83,9 @@ export default function App() {
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <Cover />
     <main id="contenido" tabIndex={-1}>
-      <div className="office-container"><div className="page">
-        {site.manifiesto.map(paragraph => <p key={paragraph} className="manifiesto">{paragraph}</p>)}
-      </div></div>
       <Locales />
       <Subscription />
+      <Manifiesto />
       <section id="cartas" className="letters office-surface" data-office-theme="red"><div className="office-container letters-inner">
         <p className="letters-lead">Si querés mandar un cuento, vender nuestros cuentos en tu local o hacernos una propuesta, mandanos una carta a:</p>
         <Envelope><PostalAddress /></Envelope>
