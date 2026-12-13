@@ -64,6 +64,8 @@ body { margin: 0; min-width: 320px; }
 .letters { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .letters-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--office-space-8); justify-items: start; }
 .letters-lead { font-size: var(--office-text-lead); line-height: 1.45; }
+.letters-contact { max-width: 46ch; }
+.letters-contact a { text-decoration: underline; }
 .postal { display: grid; font-size: var(--office-text-label); line-height: 1.5; }
 .postal > span:first-child { font-weight: 500; }
 .postal-pending { display: grid; gap: var(--office-space-2); max-width: 30ch; font-size: var(--office-text-label); line-height: 1.5; }

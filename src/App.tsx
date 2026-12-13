@@ -87,9 +87,11 @@ export default function App() {
       <Subscription />
       <Manifiesto />
       <section id="cartas" className="letters office-surface" data-office-theme="red"><div className="office-container letters-inner">
-        <p className="letters-lead">Si querés mandar un cuento, vender nuestros cuentos en tu local o hacernos una propuesta, mandanos una carta a:</p>
+        <p className="letters-lead">Si querés mandar un cuento, mandanos una carta a:</p>
         <Envelope><PostalAddress /></Envelope>
         <p className="letters-note">Leemos todo lo que llega. Si dejás un mail o un teléfono en la carta, te contactamos.</p>
+        {/* Letters are for cuentos; everything else goes by Instagram, the only link out of the page besides the directions. */}
+        {site.instagram && <p className="letters-lead letters-contact">Para vender nuestros cuentos en tu local, hacernos una propuesta o preguntarnos algo, escribinos por <a href={site.instagram} target="_blank" rel="noreferrer">Instagram<span className="office-sr-only"> (abre en otra pestaña)</span></a>.</p>}
       </div></section>
     </main>
     <footer className="site-footer office-container"><span>{site.name} · {site.city}</span><span>La Oficina existe.</span></footer>

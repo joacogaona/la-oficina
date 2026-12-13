@@ -37,6 +37,8 @@ await prerender("dist/index.html", render(), ({ canonical, description }) => ({
   image: new URL("/og.png", canonical).href,
   // Free-form text: the mailbox lines are a post-office box, branch and city, not a street; without a mailbox, the city.
   address: site.postal.length ? site.postal.join(", ") : site.city,
+  // The account the page links for proposals and questions.
+  ...(site.instagram ? { sameAs: [site.instagram] } : {}),
 }));
 
 // The agenda's confirmed dates from the day the sources were checked, as the page lists them: name, kind, venue and address, the public link. Classes without a date are not events.

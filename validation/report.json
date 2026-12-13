@@ -47,6 +47,7 @@
     "menu anchors to existing sections, no link to the paused agenda",
     "agenda: map links to barrio groups, no owls, keyboard, dates from today, no amounts, public links in a new tab, canonical and Events, without JavaScript, no overflow, 200% reflow",
     "subscription form folded under its button: validation, city-only postal code, endpoint error kept, success with the Mercado Pago link, plain POST without JavaScript",
+    "letters for cuentos and one Instagram link for the rest",
     "no mail link or products",
     "canonical and share card metadata",
     "Organization JSON-LD",

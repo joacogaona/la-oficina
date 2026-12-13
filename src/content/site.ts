@@ -37,6 +37,8 @@ export const site = {
     precioMensual: "$15.000",
     url: (import.meta.env.VITE_SUBSCRIPTION_URL ?? "").trim(),
   },
+  /** The Oficina's Instagram account (13-dic-2026): where shops, proposals and questions go; letters stay for cuentos. Empty hides the line. */
+  instagram: "https://www.instagram.com/laoficinadelosultimoscuentos/",
   /** Where the monthly subscription form posts JSON: Formspree (the Oficina's form) or any endpoint that answers JSON. Empty: the section offers the subscription by letter instead of the form. */
   formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT ?? "https://formspree.io/f/mredjdzd").trim(),
   /** Postal address for letters, one line per `|` segment (mailbox, branch, city). Empty until the mailbox exists: the page says so instead of inventing one. Never a member's home address. */
