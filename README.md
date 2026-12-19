@@ -34,7 +34,7 @@ Antes de publicar:
 - Crear en Mercado Pago el plan de suscripción mensual de $15.000 y cargar su link en Vercel como `VITE_SUBSCRIPTION_URL`; hasta entonces la web coordina el pago por mail.
 - Mandar un pedido de prueba desde la web desplegada y confirmar que llega al Formspree (y al mail asociado); si el formulario de Formspree está inactivo, la web muestra el error y ofrece la carta, nunca un éxito falso. Cargar cada pedido real en el sheet.
 - Contratar la casilla de correo (o el punto de recepción acordado) y cargar `VITE_POSTAL_ADDRESS`; definir quién retira las cartas y cómo se responde. Sin dirección, la web no se publica.
-- En Vercel, `laoficinaexiste.com` ya sirve producción (27-sep) y es el canonical. Falta que `www.laoficinaexiste.com` y `la-oficina-seven.vercel.app` redirijan a él; se configura en el panel de Vercel (Edit en cada dominio, Redirect to Another Domain, destino `laoficinaexiste.com`, 308, Save), no en `vercel.json`, por decisión de Joaquín del 28-sep. Decidir el plan de Vercel y, después de publicar, verificar el dominio en Search Console y enviar el sitemap.
+- En Vercel, `laoficinaexiste.com` ya sirve producción (27-sep) y es el canonical. Falta que `www.laoficinaexiste.com` y `la-oficina-seven.vercel.app` redirijan a él; se configura en el panel de Vercel (Edit en cada dominio, Redirect to Another Domain, destino `laoficinaexiste.com`, 308, Save), no en `vercel.json`, por decisión de Joaquín del 28-sep. Decidir el plan de Vercel. Search Console (19-dic-2026): la propiedad `https://laoficinaexiste.com/` está en la cuenta de Google personal de Joaquín y se verifica con `public/googledc354877d67a73f5.html`; no borrar ese archivo o Google deja de reconocerla.
 
 ## Sistema de diseño
 
