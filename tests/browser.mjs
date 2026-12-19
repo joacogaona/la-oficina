@@ -1,4 +1,4 @@
-// Integration QA of the home page and the agenda. All external requests are blocked; the only one the page makes is the subscription form's POST, mocked here.
+// Integration QA of the home page, /sigue/ and the agenda. All external requests are blocked; the only one the page makes is the subscription form's POST, mocked here.
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 const { chromium } = await import(process.env.OFFICE_PLAYWRIGHT_MODULE || 'playwright');
@@ -30,6 +30,10 @@ try {
   // The cover says what the Oficina does and links the two ways to get a cuento: the shops and the monthly subscription.
   const about = page.locator('.cover .cover-about'); await about.getByText('un sobre cerrado con un cuento y un objeto adentro').waitFor();
   assert.deepEqual(await about.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['#cafes', '#suscripcion']);
+  await about.getByText('Escribimos cuentos para grandes').waitFor();
+  // What the staff of the shops hear most (19-dic-2026): what the colours mean, and what the subscription brings and how to leave it, before asking for an address.
+  await page.locator('#cafes').getByText('Cada color es un cuento distinto: cuál te tocó, lo sabés al abrirlo.').waitFor();
+  await page.locator('#suscripcion').getByText('Se renueva cada mes y la cancelás cuando quieras.').waitFor();
   // The shops that sell the cuentos, as listed in site.locales: a name, an address and a neighbourhood each, and one line with the price of an envelope, the same in all of them.
   await page.locator('#cafes .block-lead', { hasText: 'Buscá los sobres en estos cafés: $10.000 cada uno.' }).waitFor();
   await page.locator('.local', { hasText: 'Towandas Café' }).waitFor(); await page.locator('.local', { hasText: 'Quesada 4982' }).waitFor();
@@ -72,6 +76,17 @@ try {
   if (subscriptionUrl) { const pay = page.getByRole('link', { name: 'Pagar en Mercado Pago' }); await pay.waitFor(); assert.equal(await pay.getAttribute('href'), subscriptionUrl); }
   else { assert.equal(await page.getByRole('link', { name: 'Pagar en Mercado Pago' }).count(), 0); await page.getByText('coordinar el pago').waitFor(); }
   await page.getByRole('button', { name: 'Hacer otro pedido' }).click(); assert.equal(await page.locator('#suscripcion-nombre').inputValue(), '');
+  // The same form as a gift (19-dic-2026): "De parte de" appears and becomes required with the box; the request arrives named as a gift.
+  assert.equal(posted[1].regalo, 'no'); assert.equal(await page.locator('#suscripcion-deParteDe').isVisible(), false);
+  await page.getByLabel('Es un regalo').check(); await page.locator('#suscripcion-deParteDe').waitFor();
+  for (const [name, value] of Object.entries({ ...sample, codigoPostal: 'C1431ACJ' })) await page.locator('#suscripcion-' + name).fill(value);
+  await page.getByRole('button', { name: 'Enviar mis datos' }).click();
+  await page.locator('#suscripcion-deParteDe-error', { hasText: 'de parte de quién' }).waitFor(); await page.waitForFunction(() => document.activeElement?.id === 'suscripcion-deParteDe'); assert.equal(posted.length, 2);
+  await page.locator('#suscripcion-deParteDe').fill('Juan QA'); await page.getByRole('button', { name: 'Enviar mis datos' }).click();
+  await page.getByRole('status').filter({ hasText: 'Recibimos tus datos' }).waitFor(); assert.equal(posted.length, 3);
+  assert.equal(posted[2].pedido, 'suscripcion-mensual-regalo'); assert.equal(posted[2].deParteDe, 'Juan QA'); assert.equal(posted[2]._subject, 'Regalo de suscripción: Prueba QA, de parte de Juan QA');
+  if (subscriptionUrl) await page.getByText('Para activar el regalo, pagá el primer mes').waitFor();
+  await page.getByRole('button', { name: 'Hacer otro pedido' }).click(); assert.equal(await page.getByLabel('Es un regalo').isChecked(), false);
   assert.ok(await page.locator('link[rel="canonical"]').getAttribute('href')); assert.ok(await page.locator('meta[property="og:image"]').getAttribute('content'));
   // Structured data says only what the page says, with the canonical URL.
   const organization = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
@@ -80,6 +95,17 @@ try {
   const instagram = page.locator('.letters-contact a'); assert.equal(await instagram.getAttribute('href'), 'https://www.instagram.com/laoficinadelosultimoscuentos/'); assert.equal(await instagram.getAttribute('target'), '_blank'); assert.equal(await instagram.getAttribute('rel'), 'noreferrer');
   assert.deepEqual(JSON.parse(await page.locator('script[type="application/ld+json"]').textContent()).sameAs, ['https://www.instagram.com/laoficinadelosultimoscuentos/']);
   assert.equal(organization['@type'], 'Organization'); assert.equal(organization.name, 'La Oficina de los Últimos Cuentos'); assert.equal(organization.url, await page.locator('link[rel="canonical"]').getAttribute('href'));
+  // /sigue/ (19-dic-2026): where the QR inside the envelope leads. The form is already open, the shops are a short list, and nothing links to it: neither the home page nor the sitemap.
+  const sigueUrl = new URL('/sigue/', url).href;
+  const siguePage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  siguePage.on('pageerror', error => errors.push(error.message)); siguePage.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  await siguePage.route('**/*', route => { if (vercelStub(route)) return; if (new URL(route.request().url()).origin === new URL(url).origin) return route.continue(); unexpected.push(route.request().url()); return route.abort(); });
+  await siguePage.goto(sigueUrl); await siguePage.evaluate(() => document.fonts.ready);
+  await siguePage.getByRole('heading', { level: 1, name: 'El próximo, a tu casa.' }).waitFor(); assert.equal(await siguePage.locator('a.cover-home').getAttribute('href'), '/');
+  await siguePage.locator('#suscripcion-nombre').waitFor(); await siguePage.getByText('Se renueva cada mes y la cancelás cuando quieras.').waitFor();
+  assert.equal(await siguePage.locator('.sigue-locales li').count(), await page.locator('.local').count());
+  assert.equal(await siguePage.locator('link[rel="canonical"]').getAttribute('href'), new URL('/sigue/', await page.locator('link[rel="canonical"]').getAttribute('href')).href);
+  assert.equal(await page.locator('a[href^="/sigue"]').count(), 0); assert.ok(!(await (await fetch(new URL('/sitemap.xml', url))).text()).includes('/sigue'));
   // The agenda (30-oct-2026): its own pre-rendered page from src/content/agenda.ts. Confirmed dates by day from today in Buenos Aires, everything by barrio;
   // the map's red barrios are links to their group, without owls (the owl marks the shops). No amounts, public links in another tab, its own canonical and Events.
   const agendaUrl = new URL('/agenda/', url).href;
@@ -116,16 +142,22 @@ try {
   const noScript = await browser.newContext({ javaScriptEnabled: false }); const still = await noScript.newPage();
   await still.route('**/*', route => { if (vercelStub(route)) return; return new URL(route.request().url()).origin === new URL(url).origin ? route.continue() : route.abort(); });
   await still.goto(url); await still.getByRole('heading', { level: 1, name: 'La Oficina de los Últimos Cuentos' }).waitFor(); await still.getByText('Leemos todo lo que llega.').waitFor(); await still.locator('.local', { hasText: 'Towandas Café' }).waitFor(); await still.locator('svg.mapa image').first().waitFor({ state: 'attached' }); assert.equal(await still.locator('form.subscription-form[method="post"]').getAttribute('novalidate'), null);
+  await still.locator('details.subscription > summary').click(); assert.equal(await still.locator('#suscripcion-deParteDe').isVisible(), false); await still.getByLabel('Es un regalo').check(); await still.locator('#suscripcion-deParteDe').waitFor();
+  await still.goto(sigueUrl); await still.getByRole('heading', { level: 1, name: 'El próximo, a tu casa.' }).waitFor(); await still.locator('form.subscription-form[method="post"]').waitFor();
   await still.goto(agendaUrl); await still.getByRole('heading', { level: 1, name: 'Agenda' }).waitFor(); assert.equal(await still.locator('section.agenda-barrio').count(), groupCount); await still.locator('.agenda-mapa a').first().waitFor({ state: 'attached' }); assert.ok(await still.locator('#microfonos .agenda-item').count() >= 1); await noScript.close();
   await mkdir('validation/previews', { recursive: true });
   for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const layout = await page.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth }));
     layouts.push(layout); assert.ok(layout.scroll <= width, JSON.stringify(layout));
+    await siguePage.setViewportSize({ width, height: 900 });
+    const sigueLayout = await siguePage.evaluate(() => ({ page: 'sigue', width: innerWidth, scroll: document.documentElement.scrollWidth }));
+    layouts.push(sigueLayout); assert.ok(sigueLayout.scroll <= width, JSON.stringify(sigueLayout));
     await agendaPage.setViewportSize({ width, height: 900 });
     const agendaLayout = await agendaPage.evaluate(() => ({ page: 'agenda', width: innerWidth, scroll: document.documentElement.scrollWidth }));
     layouts.push(agendaLayout); assert.ok(agendaLayout.scroll <= width, JSON.stringify(agendaLayout));
   }
+  await siguePage.setViewportSize({ width: 375, height: 900 }); await siguePage.screenshot({ path: 'validation/previews/sigue-celular.png', fullPage: true });
   await agendaPage.evaluate(() => { location.hash = ''; scrollTo({ top: 0, behavior: 'instant' }); });
   await agendaPage.setViewportSize({ width: 1440, height: 1000 }); await agendaPage.screenshot({ path: 'validation/previews/agenda-escritorio.png' }); await agendaPage.screenshot({ path: 'validation/previews/agenda-completa.png', fullPage: true });
   await agendaPage.setViewportSize({ width: 375, height: 900 }); await agendaPage.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await agendaPage.screenshot({ path: 'validation/previews/agenda-celular.png' });
@@ -142,6 +174,6 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 }); await page.addStyleTag({ content: 'html {font-size:200% !important}' });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
-  const report = { layouts, runtimeErrors: errors, unexpectedRequests: unexpected, checks: ['postal address or explicit pending state', 'cover says what it is and links the two ways', 'shops listed with the price of an envelope', 'map from city data with the owl on each shop and a directions link', 'menu anchors to existing sections, no link to the paused agenda', 'agenda: map links to barrio groups, no owls, keyboard, dates from today, no amounts, public links in a new tab, canonical and Events, without JavaScript, no overflow, 200% reflow', 'subscription form folded under its button: validation, city-only postal code, endpoint error kept, success with the Mercado Pago link, plain POST without JavaScript', 'letters for cuentos and one Instagram link for the rest', 'no mail link or products', 'canonical and share card metadata', 'Organization JSON-LD', 'pre-rendered page without JavaScript', 'no console errors (hydration)', 'no horizontal overflow at 320 to 1440', 'reduced motion', '200% text reflow'] };
+  const report = { layouts, runtimeErrors: errors, unexpectedRequests: unexpected, checks: ['postal address or explicit pending state', 'cover says what it is and links the two ways', 'shops listed with the price of an envelope', 'map from city data with the owl on each shop and a directions link', 'menu anchors to existing sections, no link to the paused agenda', 'agenda: map links to barrio groups, no owls, keyboard, dates from today, no amounts, public links in a new tab, canonical and Events, without JavaScript, no overflow, 200% reflow', 'subscription form folded under its button: validation, city-only postal code, endpoint error kept, success with the Mercado Pago link, plain POST without JavaScript', 'subscription as a gift: required giver, its own subject, with and without JavaScript', '/sigue/: open form, shops, canonical, not linked nor in the sitemap, without JavaScript', 'letters for cuentos and one Instagram link for the rest', 'no mail link or products', 'canonical and share card metadata', 'Organization JSON-LD', 'pre-rendered page without JavaScript', 'no console errors (hydration)', 'no horizontal overflow at 320 to 1440', 'reduced motion', '200% text reflow'] };
   await writeFile('validation/report.json', JSON.stringify(report, null, 2)); console.log(JSON.stringify(report, null, 2));
 } finally { await browser.close(); }

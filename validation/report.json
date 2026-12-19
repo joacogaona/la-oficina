@@ -5,6 +5,11 @@
       "scroll": 320
     },
     {
+      "page": "sigue",
+      "width": 320,
+      "scroll": 320
+    },
+    {
       "page": "agenda",
       "width": 320,
       "scroll": 320
@@ -14,6 +19,11 @@
       "scroll": 375
     },
     {
+      "page": "sigue",
+      "width": 375,
+      "scroll": 375
+    },
+    {
       "page": "agenda",
       "width": 375,
       "scroll": 375
@@ -23,11 +33,21 @@
       "scroll": 768
     },
     {
+      "page": "sigue",
+      "width": 768,
+      "scroll": 768
+    },
+    {
       "page": "agenda",
       "width": 768,
       "scroll": 768
     },
     {
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "page": "sigue",
       "width": 1440,
       "scroll": 1440
     },
@@ -47,6 +67,8 @@
     "menu anchors to existing sections, no link to the paused agenda",
     "agenda: map links to barrio groups, no owls, keyboard, dates from today, no amounts, public links in a new tab, canonical and Events, without JavaScript, no overflow, 200% reflow",
     "subscription form folded under its button: validation, city-only postal code, endpoint error kept, success with the Mercado Pago link, plain POST without JavaScript",
+    "subscription as a gift: required giver, its own subject, with and without JavaScript",
+    "/sigue/: open form, shops, canonical, not linked nor in the sitemap, without JavaScript",
     "letters for cuentos and one Instagram link for the rest",
     "no mail link or products",
     "canonical and share card metadata",

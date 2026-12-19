@@ -58,6 +58,10 @@ body { margin: 0; min-width: 320px; }
 .subscription-form, .subscription-result { display: grid; gap: var(--office-space-6); max-width: var(--office-width-form); }
 .subscription-fields { display: grid; gap: var(--office-space-6); margin: 0; padding: 0; border: 0; min-width: 0; }
 .subscription-row { display: grid; gap: var(--office-space-6); grid-template-columns: minmax(0, 1fr); }
+/* "De parte de" shows only when the gift box is checked, with or without JavaScript. */
+.subscription-form:not(:has(#suscripcion-regalo:checked)) .subscription-gift { display: none; }
+/* Without JavaScript the field cannot become required, so it does not announce itself as optional either. */
+.subscription-gift .office-field__optional { display: none; }
 .subscription-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .subscription-result:focus { outline: none; }
 .subscription-actions { display: flex; flex-wrap: wrap; gap: var(--office-space-3) var(--office-space-6); align-items: center; }
@@ -106,6 +110,8 @@ body { margin: 0; min-width: 320px; }
 .agenda-mapa a:hover .mapa-barrio--local, .agenda-mapa a:focus-visible .mapa-barrio--local { fill: var(--office-text); }
 .agenda-mapa a:focus { outline: none; }
 .agenda-mapa a:focus-visible .mapa-barrio--local { stroke-width: 3; }
+/* /sigue/ (17-dic-2026 proposal): the shops as a short list, one line each. */
+.sigue-locales { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--office-space-2); }
 @media (min-width: 681px) {
   .block { grid-template-columns: 11rem minmax(0, 1fr); }
   .subscription-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }

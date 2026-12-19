@@ -9,12 +9,12 @@ export default defineConfig(({ mode }) => {
   /** Public pages, as the sitemap lists them. The agenda (30-oct-2026) is paused since 13-dic-2026: it still builds, but vercel.json sends /agenda/ to the home page and the menu does not link it. To bring it back: add "/agenda/" here, take the two redirects out of vercel.json and put the link back in the cover's menu. */
   const pages = ["/"];
   return {
-    build: { rollupOptions: { input: { main: resolve("index.html"), agenda: resolve("agenda/index.html") } } },
+    build: { rollupOptions: { input: { main: resolve("index.html"), agenda: resolve("agenda/index.html"), sigue: resolve("sigue/index.html") } } },
     plugins: [react(), {
       name: "office-public-metadata",
       transformIndexHtml(html, context) {
         if (context.path.startsWith("/design-system/")) return html;
-        const pagePath = context.path.startsWith("/agenda/") ? "/agenda/" : "/";
+        const pagePath = context.path.startsWith("/agenda/") ? "/agenda/" : context.path.startsWith("/sigue/") ? "/sigue/" : "/";
         const title = html.match(/<title>(.*?)<\/title>/)?.[1] || "La Oficina de los Últimos Cuentos";
         const description = html.match(/name="description"\s+content="([^"]*)"/)?.[1] || "Cuentos por carta.";
         const url = new URL(pagePath, siteUrl).href;

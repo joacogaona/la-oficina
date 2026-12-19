@@ -1,8 +1,8 @@
 # La Oficina de los Últimos Cuentos
 
-## Sistema de diseño digital · versión 1.8
+## Sistema de diseño digital · versión 1.9
 
-13 de septiembre de 2026, actualizado el 13 de diciembre de 2026. Base para desarrollar la web a partir de la identidad física que compartió Joaquín: tres sobres, tres moodboards, firma, grabados y maqueta del objeto. La versión 1.1 responde a su pedido de una web mucho más simple, profesional y con identidad fuerte: la web usa un subconjunto del sistema (tres colores, dos familias) y algunos tokens cambian; ver el registro al final. La definición operativa está en [decisiones](../negocio/decisiones.md).
+13 de septiembre de 2026, actualizado el 19 de diciembre de 2026. Base para desarrollar la web a partir de la identidad física que compartió Joaquín: tres sobres, tres moodboards, firma, grabados y maqueta del objeto. La versión 1.1 responde a su pedido de una web mucho más simple, profesional y con identidad fuerte: la web usa un subconjunto del sistema (tres colores, dos familias) y algunos tokens cambian; ver el registro al final. La definición operativa está en [decisiones](../negocio/decisiones.md).
 
 **La pantalla abre la puerta. La experiencia sucede afuera.**
 
@@ -250,6 +250,8 @@ Para cambiar el sistema:
 6. Actualizar esta versión y su motivo cuando cambie una regla, no por cada ajuste de texto.
 
 ### Registro
+
+**v1.9, 19-dic-2026:** Joaquín aprobó tres de las propuestas del 17-dic. Los textos responden lo que preguntan en los cafés (para grandes, qué significan los colores, cómo se deja la suscripción). El formulario suma la casilla “Es un regalo” (`CheckboxField`), que muestra “De parte de” sin JavaScript también. Página nueva `/sigue/` para quien llega por el QR de adentro del sobre, con la portada roja de la agenda (`agenda-title`), el formulario abierto y los cafés en una lista de una línea (`.sigue-locales`); sin componentes ni tokens nuevos.
 
 **v1.8, 13-dic-2026:** con Instagram activo, Joaquín descartó sumar un mail de contacto. La sección de cartas se divide: la carta queda para mandar un cuento y una línea nueva manda a Instagram (@laoficinadelosultimoscuentos) a quien quiere vender los cuentos en su local, hacer una propuesta o preguntar algo. Es el único enlace a redes de la web; los datos estructurados lo nombran como `sameAs`. Sin tokens ni componentes nuevos.
 

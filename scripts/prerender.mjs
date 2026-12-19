@@ -9,7 +9,7 @@ const ssrDir = resolve("node_modules/.office-prerender");
 await build({ configFile: resolve("vite.config.ts"), logLevel: "warn", build: { ssr: "src/entry-server.tsx", outDir: ssrDir, emptyOutDir: true, copyPublicDir: false } });
 const entry = (await readdir(ssrDir)).find(name => /^entry-server\.m?js$/.test(name));
 if (!entry) throw new Error("No se generó el módulo de pre-render.");
-const { render, renderAgenda, site, agenda } = await import(pathToFileURL(resolve(ssrDir, entry)).href);
+const { render, renderAgenda, renderSigue, site, agenda } = await import(pathToFileURL(resolve(ssrDir, entry)).href);
 
 async function prerender(file, html, structuredData) {
   const path = resolve(file);
@@ -59,5 +59,8 @@ const events = agenda.actividades.flatMap(actividad => actividad.fechas.filter(f
 })));
 await prerender("dist/agenda/index.html", renderAgenda(), ({ canonical }) => ({ "@context": "https://schema.org", "@graph": [{ "@type": "WebPage", url: canonical, name: "Agenda de lecturas y micrófonos abiertos en Buenos Aires", isPartOf: { "@type": "WebSite", name: site.name, url: new URL("/", canonical).href } }, ...events] }));
 
+// /sigue/: the page the QR inside the envelope opens. Plain WebPage, part of the site; it is not in the sitemap.
+await prerender("dist/sigue/index.html", renderSigue(), ({ canonical, description }) => ({ "@context": "https://schema.org", "@type": "WebPage", url: canonical, name: "El próximo, a tu casa", description, isPartOf: { "@type": "WebSite", name: site.name, url: new URL("/", canonical).href } }));
+
 await rm(ssrDir, { recursive: true, force: true });
-console.log(`Pre-render listo: dist/index.html y dist/agenda/index.html traen la página completa y los datos estructurados (${events.length} fechas en la agenda).`);
+console.log(`Pre-render listo: dist/index.html, dist/agenda/index.html y dist/sigue/index.html traen la página completa y los datos estructurados (${events.length} fechas en la agenda).`);

@@ -17,7 +17,7 @@ function Cover() {
     <h1 className="cover-title"><BrandSignature className="office-signature--display" /></h1>
     <p className="cover-line">Cuentos por carta.</p>
     {/* What it is and the two ways to get one, before anything else: whoever arrives without an envelope in hand reads it on the first screen. */}
-    <p className="cover-about">Escribimos cuentos y los hacemos llegar en papel: un sobre cerrado con un cuento y un objeto adentro. {site.locales.length > 0 ? <>Los encontrás <a href="#cafes">en cafés de Buenos Aires</a> o te llegan <a href="#suscripcion">a tu casa, uno por mes</a>.</> : <>Te llegan <a href="#suscripcion">a tu casa, uno por mes</a>.</>}</p>
+    <p className="cover-about">Escribimos cuentos para grandes y los hacemos llegar en papel: un sobre cerrado con un cuento y un objeto adentro. {site.locales.length > 0 ? <>Los encontrás <a href="#cafes">en cafés de Buenos Aires</a> o te llegan <a href="#suscripcion">a tu casa, uno por mes</a>.</> : <>Te llegan <a href="#suscripcion">a tu casa, uno por mes</a>.</>}</p>
   </div></header>;
 }
 
@@ -28,6 +28,8 @@ function Locales() {
     <h2 id="locales-title" className="site-label block-label">Dónde encontrarlos</h2>
     <div className="block-body block-body--wide">
       <p className="block-lead">Buscá los sobres en estos cafés{site.precioEnCafes && <>: {site.precioEnCafes} cada uno</>}.</p>
+      {/* What the staff hear most (rondas de cafés, 9-dic-2026): how it works. One line: each colour is a different cuento, revealed when opened. */}
+      <p className="block-text">Cada color es un cuento distinto: cuál te tocó, lo sabés al abrirlo.</p>
       <div className="locales-layout">
         <Mapa locales={site.locales} />
         <ul className="locales">
@@ -52,7 +54,10 @@ function Subscription() {
     <h2 id="suscripcion-title" className="site-label block-label">Un cuento por mes</h2>
     <div className="block-body">
       <p className="block-lead">Un cuento por mes en tu casa: {site.suscripcion.precioMensual} por mes, envío incluido.</p>
-      <p className="block-text">Por ahora, solo en la Ciudad de Buenos Aires.</p>
+      {/* What arrives and how to leave, before asking for an address: the same promise the confirmation makes after the form. */}
+      <p className="block-text">Llega en sobre cerrado, con un objeto adentro. Se renueva cada mes y la cancelás cuando quieras. Por ahora, solo en la Ciudad de Buenos Aires.</p>
+      {/* Also as a gift (17-dic-2026 proposal): the same form, with the address of who receives it. */}
+      <p className="block-text">También se regala: marcá “Es un regalo”, poné el nombre y la dirección de quien lo recibe, y tu mail para los avisos.</p>
       {site.formEndpoint
         ? <details className="subscription">
           <summary className="subscription-toggle office-button office-button--primary">Suscribirme</summary>
