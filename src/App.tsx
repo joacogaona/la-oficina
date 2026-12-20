@@ -11,13 +11,7 @@ const conCafes = site.locales.length > 0;
 const barrios = [...new Set(site.locales.map(local => local.barrio))].join(" · ");
 
 function Cover() {
-  return <header className="cover cover--home office-surface" data-office-theme="red" onClick={event => {
-    // The same fragment can be visited again after closing its panel.
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const link = (event.target as HTMLElement).closest("a");
-    const panel = link && document.getElementById(link.hash.slice(1));
-    if (panel instanceof HTMLDetailsElement) panel.open = true;
-  }}><div className="office-container">
+  return <header className="cover cover--home office-surface" data-office-theme="red"><div className="office-container">
     <div className="cover-top">
       <p>{site.city}</p>
       <nav aria-label="Secciones" className="cover-nav">
@@ -120,7 +114,13 @@ function PostalAddress() {
 }
 
 export default function App() {
-  return <div className="site office-surface" data-office-theme="paper">
+  return <div className="site office-surface" data-office-theme="paper" onClick={event => {
+    // Cover and archive links must reopen a closed panel even if the hash hasn't changed.
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    const panel = link && document.getElementById(link.hash.slice(1));
+    if (panel instanceof HTMLDetailsElement) panel.open = true;
+  }}>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <Cover />
     <main id="contenido" tabIndex={-1}>

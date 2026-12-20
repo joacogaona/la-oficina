@@ -37,6 +37,18 @@ try {
   assert.equal(await page.locator('#archivo article').count(), 3);
   assert.equal(await page.locator('#archivo .office-quote').count(), 3);
   assert.equal(await page.locator('#archivo details').count(), 0);
+  const cierre = page.locator('#archivo footer');
+  await cierre.getByText('El resto se lee en papel.', { exact: true }).waitFor();
+  for (const [name, hash] of [['Encontrá un café', '#cafes'], ['Recibí un cuento por mes', '#suscripcion']]) {
+    const link = cierre.getByRole('link', { name, exact: true });
+    assert.equal(await link.getAttribute('href'), hash);
+    await link.focus(); await page.keyboard.press('Enter');
+    await page.locator(hash + '[open]').waitFor();
+    await page.locator(hash + ' > summary').click();
+    await link.click(); // The same hash should reopen the panel.
+    await page.locator(hash + '[open]').waitFor();
+    await page.locator(hash + ' > summary').click();
+  }
   assert.doesNotMatch(await page.content(), /descubrir el objeto|boleto|servilleta|postal del pueblo|\/mesa-/i);
   // All photographs belong to the compiled site, no embedded third-party posts.
   const photos = await page.locator('img[src*=".jpg"]').evaluateAll(imgs => imgs.map(img => img.src));

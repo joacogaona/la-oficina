@@ -1,4 +1,5 @@
 import { archivo, sobreDePortada } from "../content/archivo";
+import { site } from "../content/site";
 import { EditorialQuote } from "../design-system";
 import buzon from "../assets/buzon.jpg";
 import "./archivo.css";
@@ -34,5 +35,15 @@ export function Archivo() {
           <EditorialQuote>“{frase}”</EditorialQuote>
         </article>)}
     </div>
+    <footer className="archivo-cierre">
+      <p className="block-lead">El resto se lee en papel.</p>
+      <p className="archivo-enlaces">
+        {site.locales.length > 0 && <>
+          <a href="#cafes">Encontrá un café</a>
+          <span aria-hidden="true">·</span>
+        </>}
+        <a href="#suscripcion">Recibí un cuento por mes</a>
+      </p>
+    </footer>
   </section>;
 }

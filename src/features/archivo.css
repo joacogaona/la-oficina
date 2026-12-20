@@ -25,6 +25,13 @@
 .expediente h3 { display: flex; justify-content: space-between; border-top: 1px solid; padding-top: var(--office-space-3); }
 .expediente img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .expediente .office-quote { font-size: clamp(1.65rem, 2.4vw, 2rem); line-height: 1.14; }
+.archivo-cierre { display: grid; justify-items: center; gap: var(--office-space-2); margin-top: var(--office-space-12); text-align: center; }
+.archivo-enlaces { display: flex; align-items: center; column-gap: var(--office-space-3); }
+.archivo-enlaces a { display: flex; align-items: center; min-height: 44px; text-decoration-line: underline; text-underline-offset: .2em; }
+@media (max-width: 30rem) {
+  .archivo-enlaces { flex-direction: column; }
+  .archivo-enlaces span { display: none; }
+}
 @media (min-width: 681px) {
   .archivo-encabezado { grid-template-columns: 11rem minmax(0, 1fr); gap: var(--office-space-8); }
   .expedientes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
