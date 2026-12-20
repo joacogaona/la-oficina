@@ -7,6 +7,8 @@ button, input, select, textarea { font: inherit; }
 .spec-hero { display: grid; grid-template-columns: 1.35fr 0.85fr; align-items: center; gap: 5%; padding-block: 5.5rem 5rem; }
 .spec-hero__label { margin-bottom: 1.75rem !important; color: var(--office-color-wax); }
 .spec-hero h1 em { font-weight: 400; }
+.spec-postal { display: grid; padding-block: var(--office-space-12); }
+.spec-pedidos .office-container { padding-inline: 0; }
 .spec-hero__intro { max-width: 31rem; margin-top: 2rem !important; }
 .spec-hero__meta { margin-top: 2.25rem !important; }
 .spec-hero__object { padding-top: 1.5rem; }
@@ -70,10 +72,6 @@ button, input, select, textarea { font: inherit; }
 .spec-form-grid > div > .office-eyebrow { margin-bottom: 1.5rem; }
 .spec-form-grid > .office-stack { align-content: start; gap: 1.5rem; }
 .spec-form-grid .office-stack > .office-eyebrow { margin-bottom: 0; }
-.spec-story-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
-.spec-story-grid .office-card { min-height: 23rem; display: flex; flex-direction: column; gap: 2.5rem; justify-content: space-between; padding: 1.75rem; }
-.spec-story-grid .office-quote { font-size: clamp(2rem, 2.6vw, 2.75rem); }
-.spec-story-grid .office-signature { font-size: 0.875rem; }
 .spec-layout-rule { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--office-rule); }
 .spec-layout-rule > p:not(.office-eyebrow) { font-size: 1.0625rem; margin-top: 0.75rem; }
 .spec-copy-examples { display: grid; gap: 1.5rem; }
@@ -100,9 +98,6 @@ button, input, select, textarea { font: inherit; }
   .spec-swatches { grid-template-columns: repeat(3,1fr); row-gap: 1.5rem; }
   .spec-component-lab { padding: 1.5rem; }
   .spec-theme { padding: 1.5rem; }
-  .spec-story-grid { grid-template-columns: 1fr; }
-  .spec-story-grid .office-card { min-height: 17rem; }
-  .spec-story-grid .office-quote { max-width: 26ch; font-size: 2.5rem; }
 }
 @media (max-width: 680px) {
   .spec-header { align-items: flex-start; padding-block: 1.5rem; gap: 1rem; }

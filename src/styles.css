@@ -15,16 +15,43 @@ body { margin: 0; min-width: 320px; }
 .cover { padding-block: var(--office-space-6) clamp(3.5rem, 9vh, 6.5rem); }
 .cover-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--office-space-2) var(--office-space-6); min-height: 3.5rem; margin-bottom: clamp(5rem, 20vh, 12rem); }
 .cover-top p { margin: 0; }
-/* The menu: three words in the label style, anchors to the sections, no bar and nothing fixed. */
 .cover-nav { display: flex; flex-wrap: wrap; gap: var(--office-space-4) var(--office-space-6); }
 .cover-nav a { padding-block: var(--office-space-2); text-decoration: none; }
 .cover-nav a:hover { text-decoration: underline; }
 .cover-title { margin: 0; font-weight: 400; line-height: 1; }
 .cover-title .office-signature { display: block; }
 .cover-line { max-width: 30rem; text-wrap: balance; margin-top: clamp(2rem, 5vh, 3.5rem); font-size: var(--office-text-lead); line-height: 1.4; }
-/* Under the phrase, what the Oficina does and the two ways to get a cuento, in body size: the links go to the two blocks below. */
-.cover-about { max-width: 34rem; margin-top: var(--office-space-6); line-height: 1.5; }
-.cover-about a { text-decoration: underline; }
+/* A two-column cover, with a single photographic print on the red paper. */
+.cover--home { padding-block: var(--office-space-4) clamp(3rem, 6vw, 5rem); }
+.cover--home .cover-top { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.cover--home .cover-nav { column-gap: clamp(.75rem, 2.4vw, 2rem); }
+.cover--home .cover-nav a { display: flex; align-items: center; min-height: 44px; }
+.portada { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); align-items: center; gap: 5%; }
+.portada .office-signature { font-size: min(5.45vw, 4.1rem); }
+.portada .cover-line { margin: var(--office-space-8) 0 var(--office-space-4); font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -.04em; }
+.cover-about { max-width: 46ch; line-height: 1.45; font-size: clamp(1.0625rem, 1.45vw, 1.25rem); text-wrap: pretty; }
+.cover-about + .cover-about { margin-top: var(--office-space-3); }
+.cover-about a, .pedido a:not(.office-button), .local-link { text-decoration: underline; }
+.opcion { border-bottom: 1px solid var(--office-rule); }
+.opcion summary { list-style: none; cursor: pointer; }
+.opcion summary::-webkit-details-marker, .consultas summary::-webkit-details-marker { display: none; }
+.opcion > summary { min-height: 5.5rem; padding-block: var(--office-space-4); display: grid; grid-template-columns: minmax(0, 1fr) auto 1.75rem; gap: var(--office-space-8); align-items: center; }
+.opcion-titulo { font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.2; letter-spacing: -.035em; }
+.opcion-dato { font-size: var(--office-text-body); }
+.opcion-signo { justify-self: end; font-size: 2rem; line-height: 1; }
+.opcion-signo::after { content: "+"; }
+.opcion[open] .opcion-signo::after { content: "−"; }
+.opcion > summary:hover .opcion-titulo, .consultas summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.opcion-panel { padding-block: var(--office-space-4) var(--office-space-12); }
+.pedido, .locales-layout { display: grid; gap: var(--office-space-8); align-items: start; }
+.pedido-info, .pedido-ayuda { align-content: start; gap: var(--office-space-4); max-width: 48ch; }
+.pedido-foto { width: min(100%, 19rem); height: auto; aspect-ratio: 5/4; object-fit: cover; margin-top: var(--office-space-3); }
+.consultas { border-bottom: 1px solid var(--office-rule); }
+.consultas details { border-top: 1px solid var(--office-rule); }
+.consultas summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 3rem; cursor: pointer; list-style: none; }
+.consultas summary::after { content: "+"; }
+.consultas details[open] summary::after { content: "−"; }
+.consultas p { padding-bottom: var(--office-space-4); font-size: var(--office-text-small); }
 .page { display: grid; gap: var(--office-space-6); max-width: var(--office-width-reading); padding-block: clamp(3rem, 7vw, 5.5rem); }
 .manifiesto { font-size: var(--office-text-lead); line-height: 1.45; max-width: 34ch; }
 /* Paper blocks after the manifiesto: label on the left (11rem), body on the right, a rule on top. One column in mobile. */
@@ -34,7 +61,6 @@ body { margin: 0; min-width: 320px; }
 .block-lead { font-size: var(--office-text-lead); line-height: 1.45; max-width: 34ch; }
 .block-text { max-width: 62ch; }
 .block-body--wide { max-width: none; }
-.locales-layout { display: grid; gap: var(--office-space-8); grid-template-columns: minmax(0, 1fr); align-items: start; }
 /* The city in one ink: thin rules for the barrios, ink for the outline, the red of the cover where a local is, the owl standing on it. */
 .mapa-figure { margin: 0; max-width: 24rem; }
 .mapa { display: block; width: 100%; height: auto; }
@@ -42,24 +68,27 @@ body { margin: 0; min-width: 320px; }
 .mapa-barrio--local { fill: var(--office-color-red); stroke: var(--office-text); }
 .mapa-contorno { fill: none; stroke: var(--office-text); stroke-width: 1.25; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .mapa-punto { fill: var(--office-text); }
-.locales { list-style: none; margin: 0; padding: 0; display: grid; align-self: start; max-width: var(--office-width-reading); }
-.local { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--office-space-1) var(--office-space-4); align-items: start; padding-block: var(--office-space-4); border-top: 1px solid var(--office-rule); }
+.plano { width: min(100%, 32rem); }
+.plano-titulo { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+.mapa-urquiza { position: relative; width: 100%; max-width: none; border: 1px solid var(--office-rule); }
+.mapa-calles { fill: none; stroke: var(--office-rule); stroke-width: 1.5; }
+.mapa-avenidas { stroke: var(--office-control-border); stroke-width: 3; }
+.mapa-urquiza text { font-size: 19px; paint-order: stroke; stroke: var(--office-surface); stroke-width: 7px; fill: var(--office-text); }
+.mapa-pin { display: grid; place-items: center; width: 44px; height: 44px; position: absolute; transform: translate(-50%, -50%); }
+.mapa-punto, .local-numero { display: grid; place-items: center; width: 2rem; aspect-ratio: 1; color: var(--office-color-ink); background: var(--office-color-red); border-radius: 50%; font-weight: 500; }
+.locales { list-style: none; padding: 0; margin: 1rem 0 0; }
+.local { display: grid; grid-template-columns: 2rem 1fr auto; gap: .5rem 1rem; align-items: center; padding-block: var(--office-space-4); border-top: 1px solid var(--office-rule); scroll-margin-top: 2rem; }
 .local:last-child { border-bottom: 1px solid var(--office-rule); }
-.local-lechuza { width: 3rem; height: auto; }
-.local-body { display: grid; gap: var(--office-space-1); }
-.local-name { font-weight: 500; }
-.local-place { color: var(--office-text-muted); }
-.local-link { width: fit-content; margin-top: var(--office-space-2); }
-/* The form unfolds under the button: a native details, open or closed without JavaScript. */
-.subscription { max-width: var(--office-width-form); }
-.subscription-toggle { list-style: none; width: fit-content; }
-.subscription-toggle::-webkit-details-marker { display: none; }
-.subscription-panel { padding-top: var(--office-space-8); }
+.local:target .local-numero, .mapa-pin:is(:hover, :focus) .mapa-punto { color: var(--office-color-paper); background: var(--office-color-ink); }
+.local-body { display: grid; }
+.local-name { font-weight: 500; font-size: 1.125rem; }
+.local-place, .local-address { color: var(--office-text-muted); }
+.local-link { display: inline-flex; min-height: 44px; align-items: center; font-size: var(--office-text-small); }
 .subscription-form, .subscription-result { display: grid; gap: var(--office-space-6); max-width: var(--office-width-form); }
 .subscription-fields { display: grid; gap: var(--office-space-6); margin: 0; padding: 0; border: 0; min-width: 0; }
 .subscription-row { display: grid; gap: var(--office-space-6); grid-template-columns: minmax(0, 1fr); }
 /* "De parte de" shows only when the gift box is checked, with or without JavaScript. */
-.subscription-form:not(:has(#suscripcion-regalo:checked)) .subscription-gift { display: none; }
+.subscription-form:has(#suscripcion-regalo:not(:checked)) .subscription-gift { display: none; }
 /* Without JavaScript the field cannot become required, so it does not announce itself as optional either. */
 .subscription-gift .office-field__optional { display: none; }
 .subscription-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -117,7 +146,15 @@ body { margin: 0; min-width: 320px; }
   .subscription-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 }
 @media (min-width: 961px) {
-  .locales-layout { grid-template-columns: minmax(0, 24rem) minmax(16rem, 1fr); }
+  .pedido, .locales-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--office-space-16); }
+  .pedido { grid-template-rows: auto 1fr; row-gap: var(--office-space-6); }
+  .pedido-formulario { grid-column: 2; grid-row: 1 / 3; }
+  .letters-inner { grid-template-columns: minmax(0, 1fr) 18rem; column-gap: var(--office-space-12); }
+  .letters-inner .office-envelope { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+  .letters-lead { max-width: 38ch; }
+  .letters-note { max-width: 56ch; }
+  #oficina .block-body { max-width: 100%; }
+  #oficina .manifiesto { max-width: 56ch; }
   /* The agenda gives the list more room than the shops do, and keeps the map and the index in view while it scrolls. */
   .agenda-barrios { grid-template-columns: minmax(0, 20rem) minmax(16rem, 1fr); }
   .agenda-lado { position: sticky; top: var(--office-space-6); }
@@ -126,5 +163,29 @@ body { margin: 0; min-width: 320px; }
   .cover-top { margin-bottom: clamp(3.5rem, 14vh, 6rem); }
   .site-footer { flex-direction: column; align-items: flex-start; }
   .office-envelope { row-gap: var(--office-space-6); }
+}
+@media (max-width: 960px) {
+  .pedido-foto { width: 100%; aspect-ratio: 1.65; }
+  .pedido-info, .pedido-ayuda { max-width: var(--office-width-form); }
+}
+@media (max-width: 680px) {
+  .cover--home .cover-top { margin-bottom: 2rem; row-gap: 0; }
+  .cover--home .cover-nav { justify-content: space-between; width: 100%; gap: .25rem; }
+  .cover--home .cover-nav a { font-size: clamp(.75rem, 3.4vw, .8125rem); letter-spacing: .035em; }
+  .portada { grid-template-columns: minmax(0, 1fr); gap: var(--office-space-8); }
+  .portada .office-signature { font-size: var(--office-text-signature); }
+  .portada .cover-line { margin: 1.25rem 0 .65rem; }
+  .portada .cover-about { max-width: 100%; }
+  .opcion > summary { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .5rem; min-height: 4.5rem; }
+  .opcion-dato { grid-column: 1; font-size: var(--office-text-small); color: var(--office-text-muted); }
+  .opcion-signo { grid-column: 2; grid-row: 1 / 3; font-size: 1.5rem; }
+  .opcion-panel { padding-top: .5rem; }
+}
+@media (max-width: 390px) {
+  .local { grid-template-columns: 2rem 1fr; gap: 0 .8rem; padding-block: .75rem 0; }
+  .local-link { grid-column: 2; }
+  .opcion-titulo { font-size: 1.125rem; }
+  .mapa-pin { width: 12%; height: 15%; }
+  .mapa-punto { width: 1.7rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .agenda-mapa a .mapa-barrio--local { transition: none; } }
